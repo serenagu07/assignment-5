@@ -1,0 +1,104 @@
+---
+
+title: "WDI 2022 Exploratory Analysis"
+author: "Serena"
+date: 02/23/2026
+bibliography: references.bib
+output:
+  html_document: default
+  pdf_document: default
+---
+
+# Introduction
+
+This report analyzes a 2022 cross-sectional sample of World Development Indicators (WDI) for countries worldwide. The dataset includes economic, demographic, education, and health variables. The goal is to explore relationships between selected indicators.
+
+Economic development is strongly associated with life expectancy improvements @preston1975.
+file.edit("slides.qmd")
+Source: World Bank World Development Indicators [@worldbank_wdi].
+
+
+---
+
+## Load data
+
+```{python}
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("data/wdi.csv")
+df.head
+df.shape
+```
+
+---
+
+## Selected indicators
+
+We analyze three indicators:
+
+* GDP per capita
+* Life expectancy
+* Inflation rate
+
+---
+
+## Summary statistics {#tbl-summary}
+
+```{python}
+vars = ["gdp_per_capita","life_expectancy","inflation_rate"]
+df[vars].describe().T
+```
+
+Table @tbl-summary summarises distribution statistics.
+
+---
+
+## Plot 1: Top GDP per capita countries {#fig-bar}
+
+```{python}
+top10 = df[["country","gdp_per_capita"]].dropna().sort_values("gdp_per_capita",ascending=False).head(10)
+
+plt.bar(top10["country"], top10["gdp_per_capita"])
+plt.xticks(rotation=45, ha="right")
+plt.title("Top 10 GDP per capita countries (2022)")
+plt.xlabel("Country")
+plt.ylabel("GDP per capita")
+plt.tight_layout()
+plt.show()
+```
+
+Figure @fig-bar shows the highest-income countries.
+
+---
+
+## Plot 2: GDP vs Life Expectancy {#fig-scatter}
+
+```{python}
+sub = df[["gdp_per_capita","life_expectancy"]].dropna()
+
+plt.figure(figsize=(6,4))
+plt.scatter(sub["gdp_per_capita"], sub["life_expectancy"])
+
+plt.title("GDP per capita vs Life Expectancy (2022)")
+plt.xlabel("GDP per capita")
+plt.ylabel("Life expectancy")
+
+plt.tight_layout()
+plt.show()
+```
+
+Figure @fig-scatter shows a positive association between national income and life expectancy.
+
+---
+
+## Interpretation
+
+* GDP per capita varies widely across countries.
+* Countries with higher GDP per capita tend to have higher life expectancy.
+* Inflation varies substantially and reflects different macroeconomic conditions.
+
+---
+
+## References
+

@@ -1,0 +1,79 @@
+---
+title: "WDI 2022 Analysis"
+author: "Serena"
+format:
+  revealjs:
+    theme: solarized
+    transition: fade
+---
+
+## Overview
+```{python}
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("data/wdi.csv")
+
+top10 = df[["country","gdp_per_capita"]].dropna().sort_values("gdp_per_capita", ascending=False).head(10)
+```
+- Dataset: World Development Indicators
+- Year: 2022
+- Countries: 217
+- Variables: 14
+
+---
+
+## Indicators Analyzed
+- GDP per capita
+- Life expectancy
+- Inflation rate
+
+---
+
+## Summary Statistics
+
+```{python}
+df[["gdp_per_capita","life_expectancy","inflation_rate"]].describe().T
+```
+
+---
+
+## Top GDP per Capita Countries
+
+
+```{python}
+top10 = df[["country","gdp_per_capita"]].dropna().sort_values("gdp_per_capita", ascending=False).head(10)
+
+plt.bar(top10["country"], top10["gdp_per_capita"])
+plt.xticks(rotation=45, ha="right")
+plt.title("Top 10 GDP per capita countries (2022)")
+plt.xlabel("Country")
+plt.ylabel("GDP per capita")
+plt.tight_layout()
+plt.show()
+```
+```
+
+---
+
+## GDP vs Life Expectancy
+
+```{python}
+sub = df[["gdp_per_capita","life_expectancy"]].dropna()
+plt.scatter(sub["gdp_per_capita"], sub["life_expectancy"])
+plt.xlabel("GDP per capita")
+plt.ylabel("Life expectancy")
+plt.show()
+```
+
+---
+
+## Key Findings
+- GDP varies greatly across countries
+- Higher income countries tend to live longer
+- Inflation varies substantially worldwide
+
+---
+
+## Conclusion
+Economic development strongly relates to population health outcomes.
